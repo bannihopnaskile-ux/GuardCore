@@ -1,0 +1,78 @@
+name: GuardCore
+version: 1.1.0
+main: ru.guard.GuardPlugin
+api-version: '1.21'
+description: Античит, баны, муты, спавн, валюта, префиксы и киты
+
+commands:
+  ban:
+    description: Забанить игрока навсегда
+    usage: /ban <игрок> [причина]
+    permission: guard.admin
+  tempban:
+    description: Забанить игрока на время (Титан и выше)
+    usage: /tempban <игрок> <время, напр. 5d> [причина]
+  unban:
+    description: Разбанить игрока
+    usage: /unban <игрок>
+    permission: guard.admin
+  mute:
+    description: Замутить игрока (Цербер и выше)
+    usage: /mute <игрок> <время|perm> [причина]
+  unmute:
+    description: Снять мут (Титан и выше)
+    usage: /unmute <игрок>
+  setspawn:
+    description: Поставить общий спавн в вашей точке
+    usage: /setspawn
+    permission: guard.admin
+  spawn:
+    description: Телепорт на спавн
+    usage: /spawn
+    permission: guard.spawn
+  balance:
+    description: Показать баланс
+    usage: /balance
+    aliases: [bal, money]
+  pay:
+    description: Отправить деньги игроку
+    usage: /pay <игрок> <сумма>
+  eco:
+    description: Управление деньгами (оператор)
+    usage: /eco <give|take|set> <игрок> <сумма>
+    permission: guard.admin
+  fly:
+    description: Полёт (Дракон и выше)
+    usage: /fly
+  feed:
+    description: Утолить голод (Дракон и выше)
+    usage: /feed
+  workbench:
+    description: Открыть верстак (Дракон и выше)
+    usage: /workbench
+    aliases: [wb, craft]
+  heal:
+    description: Вылечиться (Левиафан и выше)
+    usage: /heal
+  enderchest:
+    description: Открыть эндер-сундук (Левиафан и выше)
+    usage: /enderchest
+    aliases: [ec]
+  kit:
+    description: Получить кит
+    usage: /kit [название]
+  prefix:
+    description: Префиксы. Оператор - выдать или убрать
+    usage: /prefix <list|set|remove> [игрок] [ранг]
+
+permissions:
+  guard.admin:
+    default: op
+  guard.bypass:
+    description: Не проверяется античитом
+    default: op
+  guard.alerts:
+    description: Видит предупреждения античита
+    default: op
+  guard.spawn:
+    default: true
